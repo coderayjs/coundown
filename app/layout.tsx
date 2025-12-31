@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Oxanium } from "next/font/google";
 import "./globals.css";
 
@@ -32,13 +32,17 @@ export const metadata: Metadata = {
     description: "Countdown to the BIGGEST PUMP of 2026! $PC memecoin capturing the hype and explosive balldrop energy.",
     images: ["/coundownlogo.jpg"],
   },
-  viewport: "width=device-width, initial-scale=1",
-  themeColor: "#15803d",
   icons: {
     icon: "/coundownlogo.jpg",
     apple: "/coundownlogo.jpg",
     shortcut: "/coundownlogo.jpg",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#15803d",
 };
 
 export default function RootLayout({
