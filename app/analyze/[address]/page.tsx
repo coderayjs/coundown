@@ -60,8 +60,8 @@ export default function AnalyzePage() {
   const [showImagePreview, setShowImagePreview] = useState(false);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
   const [username, setUsername] = useState('');
-  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showBanner, setShowBanner] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const shareImageRef = useRef<HTMLDivElement>(null);
   
@@ -137,40 +137,19 @@ export default function AnalyzePage() {
     
     setIsGenerating(true);
     try {
-      // Use client-side html2canvas (free, works on mobile with optimizations)
-      // Detect mobile device
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      
-      // Wait a bit for any images to load
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
       const canvas = await html2canvas(shareImageRef.current, {
         backgroundColor: '#0a0a0a',
-        scale: isMobile ? 1.5 : 2, // Lower scale on mobile for better performance
+        scale: 2,
         logging: false,
-        useCORS: true, // Allow cross-origin images
-        allowTaint: false, // Prevent tainting canvas
-        foreignObjectRendering: false, // Better mobile compatibility
-        imageTimeout: 15000, // 15 second timeout for images
-        removeContainer: true, // Clean up after capture
-        onclone: (clonedDoc) => {
-          // Ensure fonts are loaded in cloned document
-          const clonedElement = clonedDoc.querySelector('[data-html2canvas-ignore="false"]') || 
-                                clonedDoc.body.querySelector('div');
-          if (clonedElement && clonedElement instanceof HTMLElement) {
-            // Force font loading
-            clonedElement.style.fontFamily = 'monospace';
-          }
-        }
       });
       
-      const imageUrl = canvas.toDataURL('image/png', 0.95); // Slightly lower quality for mobile
+      const imageUrl = canvas.toDataURL('image/png');
       setGeneratedImageUrl(imageUrl);
       setShowShareModal(false);
       setShowImagePreview(true);
     } catch (err) {
       console.error('Error generating image:', err);
-      alert('Failed to generate image. Please try again. If this persists, try on a desktop browser.');
+      alert('Failed to generate image. Please try again.');
     } finally {
       setIsGenerating(false);
     }
@@ -186,7 +165,7 @@ export default function AnalyzePage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen text-white relative overflow-hidden" style={{ backgroundColor: '#065f46' }}>
       {/* Background Image */}
       <div 
         className="absolute bottom-0 left-0 overflow-hidden pointer-events-none bg-no-repeat opacity-30"
@@ -239,7 +218,7 @@ export default function AnalyzePage() {
             className="rounded-xl border border-zinc-700/20 backdrop-blur-md px-4 py-3 flex items-center justify-between"
             style={{
               background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-              boxShadow: '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
+              boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
             }}
           >
             {result ? (
@@ -336,28 +315,23 @@ export default function AnalyzePage() {
                   </p>
                 </div>
                 <div className="mb-1.5">
-                  <div className="flex items-baseline justify-center gap-2 mb-1">
-                    <p className="text-[10px] text-zinc-500 font-medium font-mono uppercase tracking-wider">
-                      Current Balance:
-                    </p>
-                    <p
-                      className="text-3xl md:text-4xl font-black font-mono drop-shadow-lg"
-                      style={{
-                        background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                      }}
-                    >
-                      {result.tokenBalance.split(" ")[0].replace(/,/g, '')}
-                    </p>
-                  </div>
+                  <p
+                    className="text-3xl md:text-4xl font-black font-mono mb-1 drop-shadow-lg"
+                    style={{
+                      background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                    }}
+                  >
+                    {result.tokenBalance.split(" ")[0].replace(/,/g, '')}
+                  </p>
                   <p className="text-xs text-zinc-400 font-medium font-mono">
                     {result.tokenSymbol}
                   </p>
                 </div>
                 <p className="text-sm text-zinc-500 font-semibold font-mono">
-                  ≈ ${parseFloat(result.holdingValue).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                  ${parseFloat(result.holdingValue).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                 </p>
               </>
             )}
@@ -662,43 +636,8 @@ export default function AnalyzePage() {
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="@degenuser"
                   className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-white font-mono"
-                  style={{ fontSize: '16px' }} // Prevent mobile zoom (must be >= 16px)
                   autoFocus
                 />
-              </div>
-              <div className="mb-4">
-                <label className="block text-sm text-zinc-400 mb-2">Upload Image (Optional)</label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onloadend = () => {
-                        setUploadedImage(reader.result as string);
-                      };
-                      reader.readAsDataURL(file);
-                    }
-                  }}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-white text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-white file:text-zinc-900 hover:file:bg-zinc-100 cursor-pointer"
-                />
-                {uploadedImage && (
-                  <div className="mt-3 relative">
-                    <img
-                      src={uploadedImage}
-                      alt="Uploaded"
-                      className="w-full max-h-32 object-contain rounded-lg border border-zinc-700"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setUploadedImage(null)}
-                      className="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
-                    >
-                      ×
-                    </button>
-                  </div>
-                )}
               </div>
               <div className="flex gap-3">
                 <OutlinedButton
@@ -706,7 +645,6 @@ export default function AnalyzePage() {
                   onClick={() => {
                     setShowShareModal(false);
                     setUsername('');
-                    setUploadedImage(null);
                   }}
                   borderColor="var(--primary-color)"
                   className="flex-1"
@@ -846,53 +784,6 @@ export default function AnalyzePage() {
               </svg>
             </div>
 
-            {/* Center on Diagonal Line - Uploaded Image */}
-            {uploadedImage && (
-              <>
-                <div style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '330px', // Center of the diagonal line (660/2 = 330)
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 4
-                }}>
-                  <img
-                    src={uploadedImage}
-                    alt="User uploaded"
-                    style={{
-                      maxWidth: '200px',
-                      maxHeight: '200px',
-                      objectFit: 'contain',
-                      borderRadius: '12px',
-                      border: '3px solid rgba(255, 255, 255, 0.3)',
-                      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)'
-                    }}
-                  />
-                </div>
-                {/* Congratulations Text - Positioned separately below image */}
-                <div style={{
-                  position: 'absolute',
-                  top: 'calc(50% + 120px)', // Below the image (50% + half image height + gap)
-                  left: '330px',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 4
-                }}>
-                  <div style={{
-                    color: '#ffffff',
-                    fontSize: '48px',
-                    fontWeight: 400,
-                    fontFamily: "'Caveat', 'Kalam', 'Comic Sans MS', cursive",
-                    letterSpacing: '0.05em',
-                    textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)',
-                    transform: 'rotate(-3deg)',
-                    whiteSpace: 'nowrap'
-                  }}>
-                    Congratulations!
-                  </div>
-                </div>
-              </>
-            )}
-
             {/* Right Side - Trading Data */}
             <div style={{
               position: 'absolute',
@@ -966,23 +857,6 @@ export default function AnalyzePage() {
                   const priceChangePercent = purchasePrice > 0 ? ((currentPrice - purchasePrice) / purchasePrice) * 100 : 0;
                   const profitColor = priceChangePercent >= 0 ? '#22c55e' : '#ef4444';
                   
-                  // Calculate days held from first transaction
-                  let daysHeld = 0;
-                  if (result.firstTx && result.firstTx !== 'N/A') {
-                    try {
-                      // Parse the date string (format: MM/DD/YYYY or locale-specific)
-                      const firstTxDate = new Date(result.firstTx);
-                      if (!isNaN(firstTxDate.getTime())) {
-                        const now = new Date();
-                        const diffTime = now.getTime() - firstTxDate.getTime();
-                        daysHeld = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
-                      }
-                    } catch (e) {
-                      // If parsing fails, default to 0
-                      daysHeld = 0;
-                    }
-                  }
-                  
                   return (
                     <>
                       <div style={{
@@ -1008,7 +882,7 @@ export default function AnalyzePage() {
                           <circle cx="12" cy="12" r="10"></circle>
                           <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        Held for {daysHeld} {daysHeld === 1 ? 'day' : 'days'}
+                        Bought at ${result.marketCapAtBuy ? parseFloat(result.marketCapAtBuy.replace(/,/g, '') || '0').toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0}) : parseFloat(result.marketCap.replace(/,/g, '') || '0').toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0})} MC
                       </div>
                     </>
                   );
@@ -1034,7 +908,7 @@ export default function AnalyzePage() {
                   fontSize: '14px',
                   fontWeight: 400
                 }}>
-                  https://pvelauncher.com
+                  https://pumpcountdown.fun
                 </div>
               </div>
             </div>
@@ -1067,6 +941,49 @@ export default function AnalyzePage() {
         }
       `}</style>
 
+      {/* Movement Coin Banner Ad - Fixed Bottom Right */}
+      {showBanner && (
+        <div className="fixed bottom-4 right-4 z-50 max-w-sm">
+          <div className="backdrop-blur-md border border-white/30 rounded-lg p-4 hover:border-white/50 transition-all duration-300 shadow-lg relative" style={{ background: 'linear-gradient(to right, rgba(16, 0, 55, 0.3), rgba(255, 255, 255, 0.2))' }}>
+            <button
+              onClick={() => setShowBanner(false)}
+              className="absolute -top-2 -right-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-200"
+              aria-label="Close banner"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <div className="flex flex-col items-center gap-3">
+              <div className="relative">
+                <img 
+                  src="/happy/movemelogo.png" 
+                  alt="Movement Coin" 
+                  className="w-16 h-16 object-contain"
+                />
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-full">Hot</span>
+              </div>
+              <div className="text-center w-full">
+                <h3 className="text-white text-lg font-bold font-mono mb-1">Movement Coin</h3>
+                <p className="text-zinc-300 text-xs font-mono">The Referral Movement Token is the world's first referral-powered crypto movement, built on transparent, on-chain incentives that grow through community strength-not insiders or manipulation.</p>
+              </div>
+              <a
+                href="https://pancakeswap.finance/swap?outputCurrency=0x35078DB252d16DB8aCca206498b4193a25DE4774"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-md transition-colors duration-200 w-full flex items-center justify-center hover:opacity-90"
+                style={{ backgroundColor: '#36C3C9' }}
+              >
+                <img 
+                  src="/happy/panases.png" 
+                  alt="Buy on PancakeSwap" 
+                  className="h-5 w-auto object-contain"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

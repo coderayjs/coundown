@@ -40,19 +40,19 @@ export default function GradientButton({
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
     const target = e.currentTarget as HTMLElement;
-    target.style.boxShadow = '0 8px 30px rgba(68, 0, 209, 0.5), 0 4px 15px rgba(54, 195, 201, 0.4), 0 0 60px rgba(68, 0, 209, 0.3)';
+    target.style.boxShadow = '0 8px 30px rgba(34, 197, 94, 0.5), 0 4px 15px rgba(74, 222, 128, 0.4), 0 0 60px rgba(34, 197, 94, 0.3)';
     target.style.filter = 'brightness(1.15)';
   };
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
     const target = e.currentTarget as HTMLElement;
-    target.style.boxShadow = '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)';
+    target.style.boxShadow = '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)';
     target.style.filter = 'brightness(1)';
   };
 
   const style = {
     background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-    boxShadow: '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
+    boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
   };
 
   if (href) {

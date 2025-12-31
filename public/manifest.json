@@ -1,29 +1,29 @@
 {
-  "name": "PVE Tool - Track Your Token PNL",
-  "short_name": "PVE Tool",
-  "description": "Analyze your BNB Chain trading activity and see if you're diamond hands or paper hands",
+  "name": "pumpcountdown.fun - Countdown to 2026",
+  "short_name": "pumpcountdown.fun",
+  "description": "Countdown to the BIGGEST PUMP of 2026! $PC memecoin capturing the hype and explosive balldrop energy.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#100037",
+  "background_color": "#065f46",
+  "theme_color": "#15803d",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/happy/pve.png",
+      "src": "/coundownlogo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "/happy/pve.png",
+      "src": "/coundownlogo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "/happy/pve.png",
+      "src": "/coundownlogo.jpg",
       "sizes": "624x624",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]

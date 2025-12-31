@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Your PVE Tool is ready to use! 🚀
+Your pumpcountdown.fun is ready to use! 🚀
 
 ## Your Contract Address
 

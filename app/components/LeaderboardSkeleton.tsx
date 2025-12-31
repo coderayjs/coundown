@@ -9,7 +9,7 @@ export default function LeaderboardSkeleton() {
           <thead>
             <tr style={{
               background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-              boxShadow: '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
+              boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
             }}>
               <th className="px-1.5 md:px-4 py-2 md:py-3 text-left text-white font-bold font-mono text-[10px] md:text-xs uppercase tracking-wider">
                 Rank

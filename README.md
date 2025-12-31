@@ -1,4 +1,4 @@
-# PVE Tool - BNB Chain Trading Analyzer
+# pumpcountdown.fun - BNB Chain Trading Analyzer
 
 A beautiful web3 tool to analyze wallet trading behavior on BNB Chain, inspired by paperhands.gm.ai.
 
@@ -23,7 +23,7 @@ A beautiful web3 tool to analyze wallet trading behavior on BNB Chain, inspired 
 ### 1. Clone and Install
 
 \`\`\`bash
-cd pvetool
+cd pumpcountdown
 npm install
 \`\`\`
 
@@ -104,7 +104,7 @@ The Jeet Score (0-100) is calculated based on:
 ## Project Structure
 
 \`\`\`
-pvetool/
+pumpcountdown/
 ├── app/
 │   ├── page.tsx              # Homepage with search
 │   ├── analyze/[address]/    # Wallet analysis results

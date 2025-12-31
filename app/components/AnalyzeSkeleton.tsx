@@ -2,7 +2,7 @@
 
 export default function AnalyzeSkeleton() {
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen text-white relative overflow-hidden" style={{ backgroundColor: '#065f46' }}>
       {/* Background Image */}
       <div 
         className="absolute bottom-0 left-0 overflow-hidden pointer-events-none bg-no-repeat opacity-30"
@@ -36,7 +36,7 @@ export default function AnalyzeSkeleton() {
             className="rounded-xl border border-zinc-700/20 backdrop-blur-md px-4 py-3 flex items-center justify-between"
             style={{
               background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-              boxShadow: '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
+              boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
             }}
           >
             <div className="flex-1">

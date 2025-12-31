@@ -32,20 +32,10 @@ export async function GET(request: NextRequest) {
       const tokenInfoResponse = await fetch(tokenInfoUrl);
       const tokenInfoData = await tokenInfoResponse.json();
       
-      if (tokenInfoData.status === '1' && tokenInfoData.result) {
-        // Etherscan v2 API might return result as array or object
-        const tokenInfo = Array.isArray(tokenInfoData.result) 
-          ? tokenInfoData.result[0] 
-          : tokenInfoData.result;
-        
-        if (tokenInfo) {
-          tokenSymbol = tokenInfo.symbol || tokenSymbol;
-          tokenName = tokenInfo.name || tokenName;
-        }
-      } else {
-        console.warn('Token info API returned error:', tokenInfoData.message || 'Unknown error');
-        // Fallback: Extract token info from transaction data if available
-        // This will be done after we fetch transactions
+      if (tokenInfoData.status === '1' && tokenInfoData.result && tokenInfoData.result.length > 0) {
+        const tokenInfo = tokenInfoData.result[0];
+        tokenSymbol = tokenInfo.symbol || tokenSymbol;
+        tokenName = tokenInfo.name || tokenName;
       }
     } catch (error) {
       console.error('Error fetching token info from Etherscan API:', error);
@@ -67,25 +57,22 @@ export async function GET(request: NextRequest) {
           // If we got less than 1000 results, we've reached the end
           if (txData.result.length < 1000) break;
         } else {
-          // If Etherscan API fails, break instead of using deprecated BSCScan
-          break;
+          // Fallback to old API
+          const fallbackUrl = `https://api.bscscan.com/api?module=account&action=tokentx&contractaddress=${CONTRACT_ADDRESS}&page=${page}&offset=1000&sort=desc&apikey=${BSCSCAN_API_KEY}`;
+          const fallbackResponse = await fetch(fallbackUrl);
+          const fallbackData = await fallbackResponse.json();
+          
+          if (fallbackData.status === '1' && fallbackData.result && Array.isArray(fallbackData.result)) {
+            allTransactions.push(...fallbackData.result);
+            if (fallbackData.result.length < 1000) break;
+          } else {
+            break;
+          }
         }
       } catch (error) {
         console.error(`Error fetching page ${page}:`, error);
         break;
       }
-    }
-
-    // Fallback: Extract token info from first transaction if API didn't return it
-    if ((tokenSymbol === 'TOKEN' || tokenName === 'Token') && allTransactions.length > 0) {
-      const firstTx = allTransactions[0];
-      if (firstTx.tokenSymbol && firstTx.tokenSymbol !== '') {
-        tokenSymbol = firstTx.tokenSymbol;
-      }
-      if (firstTx.tokenName && firstTx.tokenName !== '') {
-        tokenName = firstTx.tokenName;
-      }
-      console.log(`Extracted token info from transaction: ${tokenSymbol} (${tokenName})`);
     }
 
     if (allTransactions.length === 0) {

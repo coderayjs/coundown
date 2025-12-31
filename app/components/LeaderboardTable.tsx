@@ -34,7 +34,7 @@ export default function LeaderboardTable({ leaderboard }: LeaderboardTableProps)
           <thead>
             <tr style={{
               background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-              boxShadow: '0 4px 15px rgba(68, 0, 209, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
+              boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3), 0 2px 5px rgba(0, 0, 0, 0.2)',
             }}>
               <th className="px-1.5 md:px-4 py-2 md:py-3 text-left text-white font-bold font-mono text-[10px] md:text-xs uppercase tracking-wider">
                 Rank
@@ -118,7 +118,7 @@ export default function LeaderboardTable({ leaderboard }: LeaderboardTableProps)
                     className="inline-flex items-center gap-1 px-2 py-1 rounded text-[9px] md:text-xs font-bold transition-all duration-300 hover:opacity-80"
                     style={{
                       background: 'linear-gradient(to right, var(--primary-color), var(--secondary-color))',
-                      boxShadow: '0 2px 8px rgba(68, 0, 209, 0.3)',
+                      boxShadow: '0 2px 8px rgba(34, 197, 94, 0.3)',
                       color: 'white',
                     }}
                   >

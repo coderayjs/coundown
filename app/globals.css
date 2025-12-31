@@ -3,8 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --primary-color: #4400D1;
-  --secondary-color: #6a79fa;
+  --primary-color: #22c55e;
+  --secondary-color: #4ade80;
 }
 
 @theme inline {

@@ -9,35 +9,35 @@ const oxanium = Oxanium({
 });
 
 export const metadata: Metadata = {
-  title: "PVE Tool - Track Your Token PNL | BNB Chain Token Analysis",
-  description: "Analyze your BNB Chain trading activity and see if you're diamond hands or paper hands. Track token movements, calculate your paperhand score, and share your trading results.",
-  keywords: ["BNB Chain", "token analysis", "paper hands", "diamond hands", "crypto trading", "blockchain analytics", "PVE Tool"],
-  authors: [{ name: "PVE Launcher" }],
+  title: "pumpcountdown.fun - Countdown to 2026 | The Biggest Pump",
+  description: "Countdown to the BIGGEST PUMP of 2026! $PC is the official memecoin capturing the hype, FOMO, and explosive balldrop energy. Don't miss the final countdown!",
+  keywords: ["BNB Chain", "token analysis", "paper hands", "diamond hands", "crypto trading", "blockchain analytics", "pumpcountdown.fun"],
+  authors: [{ name: "pumpcountdown.fun" }],
   openGraph: {
-    title: "PVE Tool - Check How Jeet You Are",
-    description: "Analyze your BNB Chain trading activity and see if you're diamond hands or paper hands",
+    title: "pumpcountdown.fun - Countdown to 2026 | The Biggest Pump",
+    description: "Countdown to the BIGGEST PUMP of 2026! $PC is the official memecoin capturing the hype, FOMO, and explosive balldrop energy.",
     type: "website",
     images: [
       {
-        url: "/happy/pve.png",
+        url: "/coundownlogo.jpg",
         width: 1200,
         height: 630,
-        alt: "PVE Tool",
+        alt: "pumpcountdown.fun",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PVE Tool - Check How Jeet You Are",
-    description: "Analyze your PVE launched tokens on BNB Chain for trading activity and see if you're diamond hands or paper hands",
-    images: ["/happy/pve.png"],
+    title: "pumpcountdown.fun - Countdown to 2026 | The Biggest Pump",
+    description: "Countdown to the BIGGEST PUMP of 2026! $PC memecoin capturing the hype and explosive balldrop energy.",
+    images: ["/coundownlogo.jpg"],
   },
-  viewport: "width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes",
-  themeColor: "#100037",
+  viewport: "width=device-width, initial-scale=1",
+  themeColor: "#15803d",
   icons: {
-    icon: "/happy/pve.png",
-    apple: "/happy/pve.png",
-    shortcut: "/happy/pve.png",
+    icon: "/coundownlogo.jpg",
+    apple: "/coundownlogo.jpg",
+    shortcut: "/coundownlogo.jpg",
   },
 };
 
@@ -52,10 +52,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="PVE Tool" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <meta name="apple-mobile-web-app-title" content="pumpcountdown.fun" />
       </head>
       <body
         className={`${oxanium.variable} antialiased`}
